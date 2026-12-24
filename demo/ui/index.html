@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.modrinth.com; font-src 'self'">
+  <title>Sazum Launcher preview</title>
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <script src="../data.js"></script>
+  <script src="../../demo.js"></script>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <strong class="brand">Sazum Launcher</strong>
+    <nav class="tabs" role="tablist" data-i18n-label="nav.views">
+      <button role="tab" id="tab-play" aria-controls="view-play" aria-selected="true" data-i18n="nav.play"></button>
+      <button role="tab" id="tab-mods" aria-controls="view-mods" aria-selected="false" data-i18n="nav.mods"></button>
+      <button role="tab" id="tab-installs" aria-controls="view-installs" aria-selected="false" data-i18n="nav.installs"></button>
+      <button role="tab" id="tab-settings" aria-controls="view-settings" aria-selected="false" data-i18n="nav.settings"></button>
+      <button role="tab" id="tab-log" aria-controls="view-log" aria-selected="false" data-i18n="nav.log"></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-play" role="tabpanel" aria-labelledby="tab-play">
+      <aside class="picker">
+        <input type="search" id="search" data-i18n-placeholder="versions.search" data-i18n-label="versions.search" spellcheck="false">
+        <div class="filters" role="group" data-i18n-label="versions.types">
+          <label><input type="checkbox" data-filter="release"><span data-i18n="versions.release"></span></label>
+          <label><input type="checkbox" data-filter="snapshot"><span data-i18n="versions.snapshot"></span></label>
+          <label><input type="checkbox" data-filter="old_beta"><span data-i18n="versions.old_beta"></span></label>
+          <label><input type="checkbox" data-filter="old_alpha"><span data-i18n="versions.old_alpha"></span></label>
+        </div>
+        <div id="versions" role="listbox" data-i18n-label="versions.list" tabindex="0"></div>
+      </aside>
+      <div class="stage">
+        <canvas id="terrain" width="180" height="120" aria-hidden="true"></canvas>
+        <div class="headline">
+          <h1 id="version-name">…</h1>
+          <p id="version-meta"></p>
+          <div class="game-loader">
+            <div class="filters" role="radiogroup" data-i18n-label="loader.label">
+              <label><input type="radio" name="game-loader" value="vanilla" checked><span>Vanilla</span></label>
+              <label><input type="radio" name="game-loader" value="fabric"><span>Fabric</span></label>
+            </div>
+            <p id="loader-note" data-i18n="loader.unavailable" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-mods" role="tabpanel" aria-labelledby="tab-mods" hidden>
+      <div class="mods-bar">
+        <div class="mods-find">
+          <input type="search" id="mod-search" data-i18n-placeholder="mods.search" data-i18n-label="mods.search" spellcheck="false">
+          <select id="mod-version" data-i18n-label="mods.gameVersion"></select>
+          <div class="filters" role="radiogroup" data-i18n-label="mods.loader">
+              <label><input type="radio" name="mod-loader" value="fabric" checked><span>Fabric</span></label>
+              <label><input type="radio" name="mod-loader" value="forge"><span>Forge</span></label>
+              <label><input type="radio" name="mod-loader" value="neoforge"><span>NeoForge</span></label>
+              <label><input type="radio" name="mod-loader" value="quilt"><span>Quilt</span></label>
+          </div>
+        </div>
+        <div class="mods-views">
+          <div class="filters" role="radiogroup" data-i18n-label="mods.view">
+            <label><input type="radio" name="mod-view" value="browse" checked><span data-i18n="mods.browse"></span></label>
+            <label><input type="radio" name="mod-view" value="installed"><span id="mods-count"></span></label>
+          </div>
+          <p id="mods-message" role="status"></p>
+          <button type="button" id="open-mods" data-i18n="mods.openFolder"></button>
+        </div>
+        <p class="note" id="mods-note" hidden></p>
+      </div>
+      <div class="mods-scroll">
+        <div id="mods-results" class="mods-grid"></div>
+        <div class="mods-foot"><p id="mods-info"></p><button type="button" id="mods-more" hidden></button></div>
+        <div id="mods-installed" hidden></div>
+      </div>
+    </section>
+
+    <section id="view-installs" role="tabpanel" aria-labelledby="tab-installs" hidden>
+      <p id="installs-message" role="status"></p>
+      <div id="installs-list">
+        <div id="installs-grid"></div>
+        <p class="note" id="installs-note" data-i18n="installs.note" hidden></p>
+        <div class="empty-state" id="installs-empty" hidden>
+          <h3 data-i18n="installs.empty"></h3>
+          <p data-i18n="installs.emptyHint"></p>
+          <button type="button" class="primary" id="installs-play" data-i18n="installs.goPlay"></button>
+        </div>
+      </div>
+      <div id="install-detail" hidden>
+        <div class="install-head">
+          <button type="button" id="install-back" data-i18n-label="installs.back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+          <div class="install-name"><h2 id="install-title"></h2><div class="tags" id="install-tags"></div></div>
+          <div class="install-actions" id="install-buttons"></div>
+        </div>
+        <div class="install-sections">
+          <div class="filters" role="radiogroup" data-i18n-label="installs.sections">
+            <label><input type="radio" name="install-section" value="saves" checked><span data-section="saves"></span></label>
+            <label><input type="radio" name="install-section" value="resourcepacks"><span data-section="resourcepacks"></span></label>
+            <label><input type="radio" name="install-section" value="shaderpacks"><span data-section="shaderpacks"></span></label>
+          </div>
+          <button type="button" id="open-section" data-i18n="installs.openSection"></button>
+        </div>
+        <p class="note" id="content-note" hidden></p>
+        <div id="content-rows"></div>
+        <div class="empty-state" id="content-empty" hidden>
+          <span class="mod-icon" id="content-empty-icon"></span>
+          <h3 id="content-empty-title"></h3>
+          <p id="content-empty-text"></p>
+          <button type="button" class="primary" id="open-empty" data-i18n="installs.openSection"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+      <form id="settings" autocomplete="off">
+        <fieldset class="wide">
+          <legend data-i18n="settings.language"></legend>
+          <div class="languages">
+            <label><input type="radio" name="language" value="en"><span lang="en">English</span></label>
+            <label><input type="radio" name="language" value="pl"><span lang="pl">Polski</span></label>
+            <label><input type="radio" name="language" value="es"><span lang="es">Español</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wide">
+          <legend data-i18n="settings.theme"></legend>
+          <div class="themes">
+            <label class="theme">
+              <input type="radio" name="theme" value="black">
+              <span class="preview" data-theme="black" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="theme-name" data-i18n="theme.black"></span>
+            </label>
+            <label class="theme">
+              <input type="radio" name="theme" value="pink">
+              <span class="preview" data-theme="pink" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="theme-name" data-i18n="theme.pink"></span>
+            </label>
+            <label class="theme">
+              <input type="radio" name="theme" value="green">
+              <span class="preview" data-theme="green" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="theme-name" data-i18n="theme.green"></span>
+            </label>
+            <label class="theme">
+              <input type="radio" name="theme" value="warm">
+              <span class="preview" data-theme="warm" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="theme-name" data-i18n="theme.warm"></span>
+            </label>
+            <label class="theme">
+              <input type="radio" name="theme" value="cold">
+              <span class="preview" data-theme="cold" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="theme-name" data-i18n="theme.cold"></span>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="settings.memory"></legend>
+          <div class="field">
+            <label for="maxMemory" data-i18n="settings.maxMemory"></label>
+            <div class="row"><input type="range" id="maxMemory" min="512" step="256"><output id="memory-value" for="maxMemory"></output></div>
+          </div>
+          <div class="field">
+            <label for="minMemory" data-i18n="settings.minMemory"></label>
+            <input type="number" id="minMemory" min="128" step="128">
+          </div>
+          <div class="field">
+            <label for="jvmArgs" data-i18n="settings.jvmArgs"></label>
+            <textarea id="jvmArgs" rows="3" spellcheck="false" data-i18n-placeholder="settings.jvmArgsExample"></textarea>
+          </div>
+          <label class="check"><input type="checkbox" id="recommendedJvmArgs"><span data-i18n="settings.recommendedJvmArgs"></span></label>
+          <div class="field">
+            <label for="javaPath" data-i18n="settings.javaPath"></label>
+            <div class="row"><input type="text" id="javaPath" spellcheck="false" data-i18n-placeholder="settings.javaAuto"><button type="button" data-pick="java" data-i18n="settings.choose"></button></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="settings.window"></legend>
+          <div class="field pair">
+            <div><label for="width" data-i18n="settings.width"></label><input type="number" id="width" min="0"></div>
+            <div><label for="height" data-i18n="settings.height"></label><input type="number" id="height" min="0"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="fullscreen"><span data-i18n="settings.fullscreen"></span></label>
+          <p class="note" data-i18n="settings.windowNote"></p>
+          <label class="check"><input type="checkbox" id="hideOnLaunch"><span data-i18n="settings.hideOnLaunch"></span></label>
+          <div class="field">
+            <label for="gameArgs" data-i18n="settings.gameArgs"></label>
+            <input type="text" id="gameArgs" spellcheck="false" placeholder="--quickPlayMultiplayer localhost">
+          </div>
+        </fieldset>
+        <fieldset class="wide">
+          <legend data-i18n="settings.files"></legend>
+          <div class="field">
+            <label for="gameDir" data-i18n="settings.gameDir"></label>
+            <div class="row"><input type="text" id="gameDir" spellcheck="false"><button type="button" data-pick="folder" data-i18n="settings.choose"></button><button type="button" id="open-folder" data-i18n="settings.open"></button></div>
+          </div>
+          <label class="check"><input type="checkbox" id="isolateVersions"><span data-i18n="settings.isolateVersions"></span></label>
+          <div class="field">
+            <button type="button" id="repair" data-i18n="settings.repair"></button>
+            <p class="note" id="repair-note"></p>
+          </div>
+        </fieldset>
+        <fieldset class="wide">
+          <legend data-i18n="settings.discord"></legend>
+          <label class="check"><input type="checkbox" id="discordRpc"><span data-i18n="settings.discordRpc"></span></label>
+          <p class="note" id="discord-note" data-i18n="settings.discordNote"></p>
+        </fieldset>
+      </form>
+    </section>
+
+    <section id="view-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+      <div class="log-tools"><button type="button" id="copy-log" data-i18n="log.copy"></button><button type="button" id="clear-log" data-i18n="log.clear"></button></div>
+      <pre id="log" tabindex="0"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="account">
+      <label for="username" id="account-label" data-i18n="account.offline"></label>
+      <div class="account-row">
+        <button type="button" id="account-switch" popovertarget="account-menu" data-i18n-label="account.switch" hidden></button>
+        <input type="text" id="username" maxlength="16" spellcheck="false" placeholder="SazumPlayer">
+        <button type="button" id="account-add" data-i18n-label="account.add"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+      </div>
+      <div id="account-menu" popover role="group" data-i18n-label="account.menu"></div>
+    </div>
+    <div class="status">
+      <p id="status" role="status"></p>
+      <progress id="progress" max="1" value="0" hidden></progress>
+    </div>
+    <button type="button" id="play" disabled data-i18n="play.start"></button>
+  </footer>
+  <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <div class="confirm-body">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <label class="check" id="confirm-option" hidden><input type="checkbox" id="confirm-check"><span id="confirm-option-text"></span></label>
+      <div class="confirm-actions">
+        <button type="button" id="confirm-cancel" data-i18n="installs.cancel"></button>
+        <button type="button" id="confirm-ok" data-i18n="installs.remove"></button>
+      </div>
+    </div>
+  </dialog>
+  <script src="../locales/en.js"></script>
+  <script src="../locales/pl.js"></script>
+  <script src="../locales/es.js"></script>
+  <script src="../locales/translate.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script src="mods.js"></script>
+  <script src="installs.js"></script>
+  <script src="accounts.js"></script>
+</body>
+</html>

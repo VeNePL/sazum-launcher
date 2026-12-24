@@ -1,0 +1,151 @@
+/* Motywy. Nowy motyw: dodaj blok poniżej, kafelek w index.html i nazwę w theme.js. */
+
+:root,
+[data-theme=black] {
+  color-scheme: dark;
+  --bg: #0e0f10;
+  --panel: #17181a;
+  --field: #1f2123;
+  --line: #2b2d30;
+  --text: #f3f3f2;
+  --muted: #a0a3a7;
+  --accent: #e9e8e5;
+  --accent-ink: #151617;
+  --soft: #2a2c2f;
+  --error: #ff9c8c;
+  --warn: #e9c46a;
+  --sky: #1d2024;
+  --sky-ink: #f3f3f2;
+  --cloud: #2a2e33;
+  --grass: #8b9095;
+  --leaf: #5d6267;
+  --trunk: #3c4043;
+  --soil: #4b4f53;
+  --stone: #303337;
+  --ore: #dcdcd8;
+}
+
+[data-theme=pink] {
+  color-scheme: light;
+  --bg: #f8eff1;
+  --panel: #fffafb;
+  --field: #f6eaed;
+  --line: #ecd9de;
+  --text: #3d2a30;
+  --muted: #755a62;
+  --accent: #b25573;
+  --accent-ink: #ffffff;
+  --soft: #f3dce3;
+  --error: #b3261e;
+  --warn: #855600;
+  --sky: #f6dde3;
+  --sky-ink: #3d2a30;
+  --cloud: #fdf1f4;
+  --grass: #d58ba1;
+  --leaf: #bb6d87;
+  --trunk: #8d5a68;
+  --soil: #b98795;
+  --stone: #d9b8c1;
+  --ore: #fff3d9;
+}
+
+[data-theme=green] {
+  color-scheme: light;
+  --bg: #eef2ec;
+  --panel: #fafcf9;
+  --field: #e8eee6;
+  --line: #d5dfd2;
+  --text: #22302a;
+  --muted: #54665c;
+  --accent: #2f7d5b;
+  --accent-ink: #ffffff;
+  --soft: #d5e6da;
+  --error: #b3261e;
+  --warn: #7a5200;
+  --sky: #d3e4da;
+  --sky-ink: #22302a;
+  --cloud: #eaf3ed;
+  --grass: #5fa37f;
+  --leaf: #3b7d5d;
+  --trunk: #6d5f4c;
+  --soil: #9a8a70;
+  --stone: #a9b8ae;
+  --ore: #f1d98a;
+}
+
+[data-theme=warm] {
+  color-scheme: light;
+  --bg: #f7f0e6;
+  --panel: #fffbf5;
+  --field: #f3e9dc;
+  --line: #e7d8c5;
+  --text: #3b2a1e;
+  --muted: #755f4e;
+  --accent: #b04f2a;
+  --accent-ink: #ffffff;
+  --soft: #f6dfcb;
+  --error: #a8201a;
+  --warn: #7d5000;
+  --sky: #f9dfb8;
+  --sky-ink: #3b2a1e;
+  --cloud: #fdf0d9;
+  --grass: #d98a4b;
+  --leaf: #b9653a;
+  --trunk: #6f4a33;
+  --soil: #a5673f;
+  --stone: #c9a789;
+  --ore: #f4c04e;
+}
+
+[data-theme=cold] {
+  color-scheme: dark;
+  --bg: #101a22;
+  --panel: #18252f;
+  --field: #20303b;
+  --line: #2c3f4c;
+  --text: #eaf3f7;
+  --muted: #9db1bd;
+  --accent: #5cc3dc;
+  --accent-ink: #08212a;
+  --soft: #21414e;
+  --error: #ffa294;
+  --warn: #ecc873;
+  --sky: #24404f;
+  --sky-ink: #eaf3f7;
+  --cloud: #34566a;
+  --grass: #6fb9cc;
+  --leaf: #3f8aa3;
+  --trunk: #3a4d5a;
+  --soil: #557384;
+  --stone: #3a5060;
+  --ore: #c9f2fa;
+}
+
+/* Zarejestrowane typy pozwalają przeglądarce płynnie przechodzić między kolorami motywów. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #0e0f10; }
+@property --panel { syntax: "<color>"; inherits: true; initial-value: #17181a; }
+@property --field { syntax: "<color>"; inherits: true; initial-value: #1f2123; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #2b2d30; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: #f3f3f2; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #a0a3a7; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #e9e8e5; }
+@property --accent-ink { syntax: "<color>"; inherits: true; initial-value: #151617; }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: #2a2c2f; }
+@property --error { syntax: "<color>"; inherits: true; initial-value: #ff9c8c; }
+@property --warn { syntax: "<color>"; inherits: true; initial-value: #e9c46a; }
+@property --sky { syntax: "<color>"; inherits: true; initial-value: #1d2024; }
+@property --sky-ink { syntax: "<color>"; inherits: true; initial-value: #f3f3f2; }
+@property --cloud { syntax: "<color>"; inherits: true; initial-value: #2a2e33; }
+@property --grass { syntax: "<color>"; inherits: true; initial-value: #8b9095; }
+@property --leaf { syntax: "<color>"; inherits: true; initial-value: #5d6267; }
+@property --trunk { syntax: "<color>"; inherits: true; initial-value: #3c4043; }
+@property --soil { syntax: "<color>"; inherits: true; initial-value: #4b4f53; }
+@property --stone { syntax: "<color>"; inherits: true; initial-value: #303337; }
+@property --ore { syntax: "<color>"; inherits: true; initial-value: #dcdcd8; }
+
+:root {
+  transition-property: --bg, --panel, --field, --line, --text, --muted, --accent, --accent-ink, --soft, --error, --warn, --sky, --sky-ink, --cloud, --grass, --leaf, --trunk, --soil, --stone, --ore;
+  transition-duration: .35s;
+  transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+}
+:root.theme-switching * { transition: none !important; }

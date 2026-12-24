@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sazum Launcher</title>
+  <meta name="description" content="A minimal desktop launcher for Minecraft: Java Edition with Fabric, Modrinth mods, five themes and three languages.">
+  <meta name="theme-color" content="#0f171e">
+  <meta property="og:title" content="Sazum Launcher">
+  <meta property="og:description" content="A minimal desktop launcher for Minecraft: Java Edition.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hero">
+    <canvas id="saturn" aria-hidden="true"></canvas>
+    <header>
+      <a class="brand" href="#top"><img src="icon.png" alt="" width="36" height="36">Sazum Launcher</a>
+      <nav aria-label="Page">
+        <a href="#preview">Preview</a>
+        <a href="#features">Features</a>
+        <a href="#status">Project status</a>
+      </nav>
+    </header>
+    <div class="intro" id="top">
+      <h1>Sazum Launcher</h1>
+      <p>A minimal desktop launcher for Minecraft: Java Edition. Pick a version, add your Fabric mods and play.</p>
+      <a class="button" href="#preview">Try the preview</a>
+    </div>
+  </div>
+
+  <main>
+    <section id="preview">
+      <div class="head">
+        <h2>Try it right here</h2>
+        <p>This is the launcher’s real interface running on sample data. Click through the tabs, install a mod or press Play. Nothing is downloaded to your computer.</p>
+      </div>
+      <div id="demo"><iframe id="demo-frame" src="demo/ui/index.html?lang=en" title="Interactive preview of Sazum Launcher"></iframe></div>
+      <div class="under">
+        <div class="swatches" role="group" aria-label="Preview theme">
+          <button type="button" data-pick="black" aria-pressed="false"><i></i>Black</button>
+          <button type="button" data-pick="pink" aria-pressed="false"><i></i>Pink</button>
+          <button type="button" data-pick="green" aria-pressed="false"><i></i>Green</button>
+          <button type="button" data-pick="warm" aria-pressed="false"><i></i>Warm</button>
+          <button type="button" data-pick="cold" aria-pressed="false"><i></i>Cold</button>
+        </div>
+        <a href="demo/ui/index.html?lang=en" target="_blank" rel="noopener">Open the preview in its own tab</a>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>What it does</h2>
+      <ul>
+        <li>
+          <h3>Every version</h3>
+          <p>Newest releases and snapshots, and everything back to the old alphas. The right Java for each version is downloaded for you.</p>
+          <a href="#preview" data-tab="tab-play">Browse versions</a>
+        </li>
+        <li>
+          <h3>Fabric and Modrinth</h3>
+          <p>Switch a version to Fabric with one click. Search Modrinth inside the launcher and install mods together with the ones they need.</p>
+          <a href="#preview" data-tab="tab-mods">Open Mods</a>
+        </li>
+        <li>
+          <h3>Worlds and packs in one place</h3>
+          <p>See the worlds, resource packs and shaders of each installation. Deleted files go to the Recycle Bin, so a mistake can be undone.</p>
+          <a href="#preview" data-tab="tab-installs">Open Installations</a>
+        </li>
+        <li>
+          <h3>Yours to adjust</h3>
+          <p>Five themes, English, Polish and Spanish, memory and JVM arguments, window size, and an optional Discord status.</p>
+          <a href="#preview" data-tab="tab-settings">Open Settings</a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="status">
+      <h2>Project status</h2>
+      <dl>
+        <div>
+          <dt>Availability</dt>
+          <dd>In development for Windows. There is no public download yet.</dd>
+        </div>
+        <div>
+          <dt>Microsoft sign-in</dt>
+          <dd>Built, but it needs Mojang’s approval before it can be used. You sign in on Microsoft’s own page in your browser, so the launcher never sees your password. Sign-in tokens are encrypted on your computer.</dd>
+        </div>
+        <div>
+          <dt>Offline mode</dt>
+          <dd>The current development build can also start the game with just a username. This mode does not check whether you own the game.</dd>
+        </div>
+        <div>
+          <dt>Where files come from</dt>
+          <dd>Game files come from Mojang’s servers, Fabric from the Fabric project and mods from Modrinth. Each file is checked after download.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+    <p>Saturn inspired by <a href="https://www.originkit.dev/components/particle-saturn" rel="noopener">Particle Saturn by Originkit</a>. Mod names and icons in the preview belong to their authors and come from <a href="https://modrinth.com" rel="noopener">Modrinth</a>.</p>
+  </footer>
+  <script src="saturn.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>
