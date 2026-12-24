@@ -63,6 +63,8 @@ dd { color: var(--muted); max-width: 64ch; }
 footer { display: grid; gap: 10px; padding: 36px var(--side) 48px; color: var(--muted); font-size: 14px; }
 footer p { width: 100%; max-width: 1210px; margin-inline: auto; }
 
+/* Pierścień zaczyna się przy ok. 38% szerokości, więc opis kończy się przed nim. */
+@media (min-width: 901px) { .intro p { max-width: min(30em, 32vw); } }
 @media (max-width: 900px) {
   .hero { min-height: min(780px, 94svh); }
   .intro { margin-top: 24px; padding-bottom: 340px; }
