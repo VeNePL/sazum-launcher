@@ -1,4 +1,4 @@
-// Konta w dolnym pasku: nick offline albo aktywne konto Microsoft, menu przełączania i przycisk +.
+// Konta w dolnym pasku: logowanie albo aktywne konto Microsoft, menu przełączania i przycisk +.
 let accountView = { active: null, accounts: [] };
 let signingIn = false;
 
@@ -26,33 +26,31 @@ function playerHead(skin) {
 }
 
 function accountRow(account) {
-  const id = account?.id ?? null;
+  const { id } = account;
   const row = document.createElement('div');
   row.className = 'account-item';
   const choose = document.createElement('button');
   choose.type = 'button';
   choose.setAttribute('aria-pressed', id === accountView.active);
   const name = document.createElement('span');
-  if (account) name.textContent = account.name; else setText(name, 'account.offlineMode');
-  choose.append(playerHead(account?.skin), name);
+  name.textContent = account.name;
+  choose.append(playerHead(account.skin), name);
   choose.addEventListener('click', async () => {
     $('account-menu').hidePopover();
     if (!await changeAccounts(launcher.accounts.select(id))) return;
-    if (account) accountStatus('account.welcome', { name: account.name }); else accountStatus('account.offlineMode');
+    accountStatus('account.welcome', { name: account.name });
   });
   row.append(choose);
-  if (account) {
-    const remove = document.createElement('button');
-    remove.type = 'button';
-    remove.className = 'account-remove';
-    remove.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
-    remove.setAttribute('aria-label', t('account.remove', { name: account.name }));
-    remove.title = t('account.remove', { name: account.name });
-    remove.addEventListener('click', async () => {
-      if (await changeAccounts(launcher.accounts.remove(id))) accountStatus('account.removed', { name: account.name });
-    });
-    row.append(remove);
-  }
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.className = 'account-remove';
+  remove.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+  remove.setAttribute('aria-label', t('account.remove', { name: account.name }));
+  remove.title = t('account.remove', { name: account.name });
+  remove.addEventListener('click', async () => {
+    if (await changeAccounts(launcher.accounts.remove(id))) accountStatus('account.removed', { name: account.name });
+  });
+  row.append(remove);
   return row;
 }
 
@@ -68,9 +66,9 @@ function showAccounts(view) {
     name.textContent = active.name;
     button.append(name);
   }
-  $('username').hidden = Boolean(active);
-  setText($('account-label'), active ? 'account.microsoft' : 'account.offline');
-  $('account-menu').replaceChildren(...view.accounts.map(accountRow), accountRow(null));
+  $('account-signin').hidden = view.accounts.length > 0;
+  $('account-add').hidden = !view.accounts.length;
+  $('account-menu').replaceChildren(...view.accounts.map(accountRow));
   if (!view.accounts.length && $('account-menu').matches(':popover-open')) $('account-menu').hidePopover();
 }
 
@@ -93,9 +91,11 @@ function setSigningIn(active) {
   button.dataset.i18nLabel = active ? 'account.cancelAdd' : 'account.add';
   button.title = t(button.dataset.i18nLabel);
   button.setAttribute('aria-label', button.title);
+  setText($('account-signin'), active ? 'account.cancelAdd' : 'account.signIn');
+  $('account-signin').classList.toggle('waiting', active);
 }
 
-$('account-add').addEventListener('click', async () => {
+async function addAccount() {
   if (signingIn) return launcher.accounts.cancel();
   setSigningIn(true);
   accountStatus('account.waiting');
@@ -109,7 +109,9 @@ $('account-add').addEventListener('click', async () => {
   } else {
     accountStatus('status.cancelled');
   }
-});
+}
+$('account-add').addEventListener('click', addAccount);
+$('account-signin').addEventListener('click', addAccount);
 
 launcher.accounts.onChange(showAccounts);
 document.addEventListener('localechange', () => {

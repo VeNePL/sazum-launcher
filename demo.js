@@ -31,6 +31,8 @@
     resourcepacks: [item('Soft textures.zip', 12.4, 14)],
     shaderpacks: [],
   };
+  // Przykładowe konto. Prawdziwego logowania podgląd nie udaje.
+  let accounts = { active: 'sample', accounts: [{ id: 'sample', name: 'SamplePlayer', skin: null }] };
   const files = new Map(); // projectId -> wpis listy zainstalowanych modów
   const addMod = (mod) => files.set(mod.id, {
     projectId: mod.id, title: mod.title, file: `${mod.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.jar`,
@@ -66,7 +68,7 @@
   window.launcher = {
     init: async () => ({
       settings: copy(settings), totalMemory: 16384, gameFolder: 'C:\\Users\\Player\\AppData\\Roaming\\.sazum\\game',
-      accounts: { active: null, accounts: [] }, discordConfigured: true,
+      accounts: copy(accounts), discordConfigured: true,
     }),
     versions: async () => ({
       latest: data.latest, versions: data.versions.map(([id, type, releaseTime]) => ({ id, type, releaseTime, installed: installed.has(id) })),
@@ -125,7 +127,9 @@
       onChange: on('installs'),
     },
     accounts: {
-      add: () => fail('demo.account'), cancel: () => ok(), select: () => ok({ active: null, accounts: [] }), remove: () => ok({ active: null, accounts: [] }), onChange: on('accounts'),
+      add: () => fail('demo.account'), cancel: () => ok(), select: () => ok(accounts),
+      remove: () => { accounts = { active: null, accounts: [] }; return ok(accounts); },
+      onChange: on('accounts'),
     },
     onStatus: on('status'),
     onLog: on('log'),

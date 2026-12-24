@@ -219,7 +219,7 @@ document.addEventListener('localechange', () => {
 });
 
 // --- Ustawienia ---
-const FIELDS = ['username', 'maxMemory', 'minMemory', 'jvmArgs', 'recommendedJvmArgs', 'javaPath', 'width', 'height',
+const FIELDS = ['maxMemory', 'minMemory', 'jvmArgs', 'recommendedJvmArgs', 'javaPath', 'width', 'height',
   'fullscreen', 'hideOnLaunch', 'gameArgs', 'gameDir', 'isolateVersions', 'discordRpc'];
 
 const showMemory = () => {
@@ -258,6 +258,7 @@ $('repair').addEventListener('click', () => play(true));
 // --- Uruchamianie ---
 async function play(verify = false) {
   if (state !== 'idle' || !settings.selectedVersion) return;
+  if (!accountView.active) return showStatus('error.signInRequired', {}, true);
   setState('preparing');
   showStatus('stage.preparing');
   $('log').replaceChildren();
